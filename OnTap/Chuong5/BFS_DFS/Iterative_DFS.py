@@ -16,6 +16,8 @@ for _ in range(m):
     u,v = int(e[0]),int(e[1])
     adj[u].append(v)
     adj[v].append(u)
+
+
 visited = [False]*(n+1)
 max_comp_size = 0
 for i in range(1,n+1):
