@@ -18,23 +18,36 @@ for _ in range(m):
     while not edge:
         edge = input().split()
     u,v = int(edge[0]), int(edge[1])
+    # Vì là đồ thị vô hướng nên nối cạnh cả 2 chiều
     adj[u].append(v)
     adj[v].append(u)
+
+# dist[i]: lưu khoảng cách ngắn nhất từ s đến i 
+# (-1 nghĩa là chưa thăm / chưa tới được)
 dist = [-1] * (n+1)
+
+# trace[i]: lưu đỉnh đứng ngay trước i 
+# trên đường đi ngắn nhất để truy vết
 trace = [-1] * (n+1)
 
-dist[s] = 0
-q = deque([s])
+dist[s] = 0         # Khoảng cách từ s đến chính nó bằng 0
+q = deque([s])      # Đưa đỉnh xuất phát s vào hàng đợi
 
+# CHẠY THUẬT TOÁN LOANG BFS
 while q:
-    u = q.popleft()
+    u = q.popleft() # Lấy đỉnh ở đầu hàng đợi ra để xét
+
+    # Nếu đã chạm tới đỉnh đích t thì dừng sớm 
+    # (vì BFS luôn tìm ra đường ngắn nhất đầu tiên)
     if u == t:
         break
+
+    # Duyệt qua tất cả các đỉnh v kề với u
     for v in adj[u]:
-        if dist[v] == -1:
-            dist[v] = dist[u] + 1
-            trace[v] = u
-            q.append(v)
+        if dist[v] == -1:               # Nếu đỉnh v chưa được thăm
+            dist[v] = dist[u] + 1       # Cập nhật khoảng cách
+            trace[v] = u                # Lưu vết đỉnh cha của v là u
+            q.append(v)                 # Đẩy v vào cuối hàng đợi
 
 if dist[t] == -1:
     print(-1)
